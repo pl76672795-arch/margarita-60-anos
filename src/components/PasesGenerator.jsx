@@ -1,137 +1,120 @@
-import { useMemo, useState } from 'react'
-import { Check, Copy, ExternalLink, Send, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { Copy, Check, Send, Sparkles, Users, ArrowLeft } from 'lucide-react'
 import { PARTY_CONFIG } from '../config/partyConfig'
 
 export default function PasesGenerator() {
-  const [guest, setGuest] = useState('')
-  const [passes, setPasses] = useState(2)
+  const [guestName, setGuestName] = useState('')
+  const [passes, setPasses] = useState('2')
   const [copied, setCopied] = useState(false)
 
-  const generatedUrl = useMemo(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : ''
-    const params = new URLSearchParams()
-    if (guest.trim()) params.set('invitado', guest.trim())
-    if (passes > 0) params.set('pases', String(passes))
-    const qs = params.toString()
-    return qs ? `${origin}/?${qs}` : origin
-  }, [guest, passes])
+  const baseUrl = 'https://margarita-60-years.vercel.app'
+  const cleanName = guestName.trim()
 
-  const whatsappShareUrl = useMemo(() => {
-    const saludo = guest.trim() ? `Hola ${guest.trim()}, ` : 'Hola, '
-    const pasesLine =
-      passes === 1
-        ? 'Hemos reservado 1 pase especial para ti.'
-        : `Hemos reservado ${passes} pases especiales para ustedes.`
-    const text =
-      `${saludo}con mucha alegría te invitamos a celebrar los 60 años de ${PARTY_CONFIG.honoreeName} este ${PARTY_CONFIG.dateDisplay} en ${PARTY_CONFIG.city}.\n\n` +
-      `${pasesLine}\n\n` +
-      `Abre tu invitación personalizada aquí:\n${generatedUrl}`
-    return `https://wa.me/?text=${encodeURIComponent(text)}`
-  }, [guest, passes, generatedUrl])
+  const inviteUrl = cleanName
+    ? `${baseUrl}/?para=${encodeURIComponent(cleanName)}&pases=${encodeURIComponent(passes)}`
+    : baseUrl
+
+  const whatsappMessage = cleanName
+    ? `Hola ${cleanName}, con mucho cariño te invito a celebrar los 60 años de ${PARTY_CONFIG.honoreeName} el ${PARTY_CONFIG.dateDisplay} desde la ${PARTY_CONFIG.reception.time} en ${PARTY_CONFIG.reception.title} (${PARTY_CONFIG.reception.address}). Hemos reservado ${passes} ${Number(passes) === 1 ? 'pase' : 'pases'} para ti. Abre tu invitación aquí: ${inviteUrl}`
+    : `Con mucho cariño te invito a celebrar los 60 años de ${PARTY_CONFIG.honoreeName} el ${PARTY_CONFIG.dateDisplay} desde la ${PARTY_CONFIG.reception.time} en ${PARTY_CONFIG.reception.title}. Abre tu invitación aquí: ${inviteUrl}`
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(generatedUrl)
+      await navigator.clipboard.writeText(inviteUrl)
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
     } catch {
-      // ignore
+      setCopied(false)
     }
   }
 
+  const handleWhatsAppShare = () => {
+    window.open(`https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer')
+  }
+
   return (
-    <div className="min-h-screen bg-obsidian px-4 py-10 text-ivory">
-      <div className="mx-auto max-w-lg rounded-[2rem] border border-gold/45 bg-obsidian-soft p-6 shadow-2xl sm:p-8">
-        <div className="text-center">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
-            <Sparkles className="h-3.5 w-3.5" />
-            Panel Privado de Pases
+    <div className="min-h-screen bg-ivory text-obsidian px-4 py-10">
+      <div className="max-w-xl mx-auto">
+        <a
+          href="/"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-dark hover:text-obsidian mb-6 transition"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Ver invitación
+        </a>
+
+        <div className="gala-card rounded-3xl p-6 sm:p-8">
+          <div className="flex items-center gap-2 text-gold-dark text-xs uppercase tracking-[0.28em] font-semibold mb-2">
+            <Sparkles className="w-4 h-4" />
+            Generador Privado de Pases
           </div>
-          <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-[0.12em] text-gold-light sm:text-3xl">
+          <h1 className="font-display text-2xl sm:text-3xl text-obsidian mb-2">
             60 Años de {PARTY_CONFIG.honoreeName}
           </h1>
-          <p className="mt-1.5 font-serif text-lg italic text-champagne/80">
-            Genera enlaces personalizados con pases limitados para cada invitado o familia.
+          <p className="text-sm text-bronze mb-6">
+            Escribe el nombre del invitado o familia y la cantidad de pases para generar un enlace personalizado listo para compartir por WhatsApp.
           </p>
-        </div>
 
-        <div className="mt-6 space-y-4">
-          <div>
-            <label className="block font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light">
-              Nombre del invitado o familia
-            </label>
-            <input
-              type="text"
-              value={guest}
-              onChange={(e) => setGuest(e.target.value)}
-              placeholder="Ej. Familia Pérez Gómez"
-              className="mt-1.5 w-full rounded-xl border border-gold/40 bg-obsidian px-4 py-3 font-serif text-lg text-ivory outline-none focus:border-gold-light"
-            />
-          </div>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs uppercase tracking-[0.2em] text-bronze font-semibold mb-2">
+                Nombre del invitado o familia
+              </label>
+              <input
+                type="text"
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                placeholder="Ej. Familia Quispe Paredes"
+                className="w-full rounded-xl bg-white border border-gold/40 px-4 py-3 text-sm text-obsidian placeholder:text-bronze/45 focus:outline-none focus:border-gold-dark"
+              />
+            </div>
 
-          <div>
-            <label className="block font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light">
-              Cantidad de pases asignados
-            </label>
-            <div className="mt-2 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setPasses((p) => Math.max(1, p - 1))}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/45 bg-obsidian text-xl font-bold text-gold-light hover:bg-gold/15"
+            <div>
+              <label className="block text-xs uppercase tracking-[0.2em] text-bronze font-semibold mb-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-gold-dark" />
+                  Cantidad de pases
+                </span>
+              </label>
+              <select
+                value={passes}
+                onChange={(e) => setPasses(e.target.value)}
+                className="w-full rounded-xl bg-white border border-gold/40 px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-gold-dark"
               >
-                -
-              </button>
-              <div className="flex-1 rounded-xl border border-gold/30 bg-obsidian py-2.5 text-center font-display text-xl font-bold text-ivory">
-                {passes} {passes === 1 ? 'Pase' : 'Pases'}
-              </div>
-              <button
-                type="button"
-                onClick={() => setPasses((p) => Math.min(12, p + 1))}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/45 bg-obsidian text-xl font-bold text-gold-light hover:bg-gold/15"
-              >
-                +
-              </button>
+                {['1', '2', '3', '4', '5', '6', '8', '10'].map((n) => (
+                  <option key={n} value={n}>
+                    {n} {n === '1' ? 'pase' : 'pases'}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-gold/30 bg-obsidian/90 p-4">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne/70">
-              Enlace personalizado generado
+          <div className="mt-6 rounded-2xl bg-champagne/70 border border-gold/35 p-4">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-bronze font-semibold mb-1.5">
+              Enlace personalizado
             </p>
-            <p className="mt-1.5 break-all font-sans text-xs text-gold-light">{generatedUrl}</p>
+            <p className="text-xs text-obsidian break-all font-mono">{inviteUrl}</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/65 bg-gold/15 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light transition hover:bg-gold hover:text-obsidian"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-gold/50 text-obsidian text-xs font-semibold uppercase tracking-[0.18em] hover:bg-champagne transition"
             >
-              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Enlace Copiado' : 'Copiar Enlace'}
+              {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4 text-gold-dark" />}
+              {copied ? 'Enlace copiado' : 'Copiar enlace'}
             </button>
 
-            <a
-              href={whatsappShareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold-light bg-gradient-to-r from-gold-dark via-gold to-gold-dark px-5 py-3 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-obsidian transition hover:brightness-110"
+            <button
+              type="button"
+              onClick={handleWhatsAppShare}
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white text-xs font-semibold uppercase tracking-[0.18em] shadow-md hover:brightness-105 transition"
             >
-              <Send className="h-4 w-4" />
+              <Send className="w-4 h-4" />
               Enviar por WhatsApp
-            </a>
-          </div>
-
-          <div className="pt-2 text-center">
-            <a
-              href={generatedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-champagne/75 hover:text-gold-light"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              Probar vista previa del pase
-            </a>
+            </button>
           </div>
         </div>
       </div>

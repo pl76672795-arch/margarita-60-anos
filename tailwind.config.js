@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#0F0C08',
-        'obsidian-soft': '#1A140D',
-        champagne: '#FAF4E8',
-        ivory: '#FFFDF8',
-        gold: '#D4AF37',
-        'gold-light': '#F4DC96',
-        'gold-dark': '#9E7722',
-        bronze: '#5A4318',
+        obsidian: '#2B2116',
+        'obsidian-soft': '#3E3021',
+        champagne: '#F6EDE0',
+        ivory: '#FDFBF7',
+        cream: '#FBF6EC',
+        gold: '#C89E3C',
+        'gold-light': '#E9CF89',
+        'gold-dark': '#9A7420',
+        bronze: '#5C4422',
       },
       fontFamily: {
         display: ['"Cinzel"', 'serif'],

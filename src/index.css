@@ -5,25 +5,25 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0f0c08;
-    color: #fffdf8;
+    background-color: #fdfbf7;
+    color: #2b2116;
   }
 }
 
 .gala-card {
-  background: linear-gradient(165deg, rgba(255, 253, 248, 0.98) 0%, rgba(250, 244, 232, 0.97) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: linear-gradient(165deg, rgba(255, 254, 251, 0.98) 0%, rgba(250, 243, 231, 0.96) 100%);
+  border: 1px solid rgba(200, 158, 60, 0.38);
+  box-shadow: 0 18px 46px rgba(138, 104, 34, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.gala-dark-card {
-  background: linear-gradient(160deg, rgba(26, 20, 13, 0.94) 0%, rgba(15, 12, 8, 0.96) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+.gala-champagne-card {
+  background: linear-gradient(160deg, rgba(248, 239, 224, 0.96) 0%, rgba(253, 249, 241, 0.98) 100%);
+  border: 1px solid rgba(200, 158, 60, 0.44);
+  box-shadow: 0 18px 44px rgba(138, 104, 34, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .gold-foil-text {
-  background: linear-gradient(120deg, #b88a28 0%, #f4dc96 36%, #fff5d1 50%, #d4af37 72%, #9e7722 100%);
+  background: linear-gradient(120deg, #9a7420 0%, #cfa443 32%, #e9cf89 50%, #b88b2a 72%, #8a6418 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
