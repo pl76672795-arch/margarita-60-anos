@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   MapPin,
@@ -6,11 +6,9 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
-  CheckCircle2,
-  Send,
-  Heart,
   ChevronDown,
   Music,
+  Heart,
   ExternalLink,
   MessageCircle,
 } from 'lucide-react'
@@ -19,6 +17,7 @@ import EnvelopeGate from './components/EnvelopeGate'
 import GoldParticles from './components/GoldParticles'
 import CountdownBand from './components/CountdownBand'
 import CalendarRevealSection from './components/CalendarRevealSection'
+import PhotoGallery from './components/PhotoGallery'
 import DressCodeFigures from './components/DressCodeFigures'
 import PasesGenerator from './components/PasesGenerator'
 
@@ -51,10 +50,6 @@ export default function App() {
 function InvitationExperience() {
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
-  const [guestNameInput, setGuestNameInput] = useState('')
-  const [guestCount, setGuestCount] = useState('1')
-  const [attendance, setAttendance] = useState('si')
-  const [guestNote, setGuestNote] = useState('')
   const audioRef = useRef(null)
 
   const urlPass = useMemo(() => {
@@ -65,13 +60,6 @@ function InvitationExperience() {
       passes: params.get('pases')?.trim() || '',
     }
   }, [])
-
-  useEffect(() => {
-    if (urlPass.name) setGuestNameInput(urlPass.name)
-    if (urlPass.passes && /^\d+$/.test(urlPass.passes)) {
-      setGuestCount(urlPass.passes)
-    }
-  }, [urlPass])
 
   const startMusic = () => {
     const audio = audioRef.current
@@ -92,27 +80,6 @@ function InvitationExperience() {
     } else {
       startMusic()
     }
-  }
-
-  const handleRsvpSubmit = (e) => {
-    e.preventDefault()
-    const finalName = guestNameInput.trim() || 'Invitado'
-    const statusText =
-      attendance === 'si'
-        ? `¡Sí asistiré! (${guestCount} ${Number(guestCount) === 1 ? 'persona' : 'personas'})`
-        : 'Lamentablemente no podré asistir, les envío todo mi cariño.'
-    const notePart = guestNote.trim() ? `\nMensaje para Margarita: ${guestNote.trim()}` : ''
-
-    const message =
-      `Hola, confirmo asistencia a los 60 Años de ${PARTY_CONFIG.honoreeName} (${PARTY_CONFIG.dateDisplay} · ${PARTY_CONFIG.reception.time}).\n` +
-      `Nombre: ${finalName}\n` +
-      `Respuesta: ${statusText}${notePart}`
-
-    window.open(
-      `https://wa.me/${PARTY_CONFIG.rsvpWhatsapp}?text=${encodeURIComponent(message)}`,
-      '_blank',
-      'noopener,noreferrer'
-    )
   }
 
   return (
@@ -232,41 +199,15 @@ function InvitationExperience() {
         </motion.div>
       </header>
 
-      <main className="relative z-10 pb-16">
+      <main className="relative z-10 pb-14">
         {/* CUENTA REGRESIVA */}
         <CountdownBand />
 
         {/* CALENDARIO ANIMADO DEL 28 + GOOGLE CALENDAR & .ICS */}
         <CalendarRevealSection />
 
-        {/* RETRATO ESPECIAL DE MARGARITA + FRASE */}
-        <motion.section {...fadeUp} className="px-4 py-12 max-w-2xl mx-auto">
-          <div className="gala-champagne-card rounded-3xl p-5 sm:p-8 text-center">
-            <p className="text-[11px] uppercase tracking-[0.34em] text-gold-dark font-semibold mb-2">
-              Con Todo Mi Corazón
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl text-obsidian tracking-wide mb-6">
-              Seis Décadas de Amor
-            </h2>
-
-            <div className="mx-auto max-w-sm rounded-2xl overflow-hidden border-2 border-gold/45 shadow-[0_18px_42px_rgba(138,104,34,0.16)] bg-white p-2">
-              <div className="rounded-xl overflow-hidden">
-                <img
-                  src={PARTY_CONFIG.photoSpotlight.src}
-                  alt="Margarita celebrando sus 60 años"
-                  className="w-full h-auto object-cover block"
-                />
-              </div>
-            </div>
-
-            <div className="mt-6 max-w-md mx-auto">
-              <Heart className="w-5 h-5 text-gold-dark mx-auto mb-3" />
-              <p className="font-serif italic text-xl sm:text-2xl text-obsidian-soft leading-relaxed">
-                “{PARTY_CONFIG.photoSpotlight.caption}”
-              </p>
-            </div>
-          </div>
-        </motion.section>
+        {/* GALERÍA FAMILIAR DE MARGARITA + FRASE */}
+        <PhotoGallery />
 
         {/* UBICACIÓN Y HORA (CENTRO DE CONVENCIONES ZOÉ · 1:00 P. M.) */}
         <motion.section {...fadeUp} className="px-4 py-12 max-w-2xl mx-auto">
@@ -372,136 +313,76 @@ function InvitationExperience() {
           </div>
         </motion.section>
 
-        {/* CONFIRMACIÓN DE ASISTENCIA (RSVP) */}
-        <motion.section {...fadeUp} className="px-4 py-12 max-w-2xl mx-auto">
-          <div className="gala-champagne-card rounded-3xl px-6 py-9 sm:px-9">
-            <div className="text-center mb-7">
-              <p className="text-[11px] uppercase tracking-[0.34em] text-gold-dark font-semibold mb-2">
-                Confirmación
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl text-obsidian tracking-wide mb-2">
-                Confirma tu Asistencia
-              </h2>
-              <p className="font-serif italic text-lg text-bronze">
-                Tu presencia hará este día aún más especial
-              </p>
+        {/* PALABRAS FINALES DE DESPEDIDA Y GRATITUD */}
+        <motion.section {...fadeUp} className="px-4 pt-6 pb-8 max-w-2xl mx-auto">
+          <div className="gala-champagne-card rounded-3xl px-7 py-10 sm:px-10 text-center relative overflow-hidden">
+            <div
+              className="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-72 h-40 rounded-full blur-3xl opacity-35"
+              style={{ background: 'radial-gradient(circle, #E9CF89 0%, transparent 72%)' }}
+            />
+
+            <div className="relative flex items-center justify-center gap-3 mb-4">
+              <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold" />
+              <Heart className="w-4 h-4 text-gold-dark" />
+              <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold" />
             </div>
 
-            <form onSubmit={handleRsvpSubmit} className="space-y-4 max-w-md mx-auto">
-              <div>
-                <label className="block text-xs uppercase tracking-[0.18em] text-bronze font-semibold mb-1.5">
-                  Tu nombre completo
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={guestNameInput}
-                  onChange={(e) => setGuestNameInput(e.target.value)}
-                  placeholder="Escribe tu nombre y apellido"
-                  className="w-full rounded-xl bg-white border border-gold/40 px-4 py-3 text-sm text-obsidian placeholder:text-bronze/45 focus:outline-none focus:border-gold-dark"
-                />
-              </div>
+            <p className="relative text-[11px] uppercase tracking-[0.34em] text-gold-dark font-semibold mb-3">
+              Te Espero con Alegría
+            </p>
 
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setAttendance('si')}
-                  className={`py-3 px-3 rounded-xl border text-xs font-semibold uppercase tracking-[0.14em] transition flex items-center justify-center gap-1.5 ${
-                    attendance === 'si'
-                      ? 'bg-gradient-to-r from-gold-dark to-gold text-white border-gold-dark shadow-sm'
-                      : 'bg-white/85 text-obsidian border-gold/35 hover:bg-white'
-                  }`}
-                >
-                  <CheckCircle2 className="w-4 h-4" />
-                  Sí asistiré
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAttendance('no')}
-                  className={`py-3 px-3 rounded-xl border text-xs font-semibold uppercase tracking-[0.14em] transition ${
-                    attendance === 'no'
-                      ? 'bg-obsidian text-ivory border-obsidian shadow-sm'
-                      : 'bg-white/85 text-obsidian border-gold/35 hover:bg-white'
-                  }`}
-                >
-                  No podré ir
-                </button>
-              </div>
+            <h2 className="relative font-display text-2xl sm:text-3xl text-obsidian tracking-wide mb-4">
+              Gracias por ser parte de mi historia
+            </h2>
 
-              {attendance === 'si' && (
-                <div>
-                  <label className="block text-xs uppercase tracking-[0.18em] text-bronze font-semibold mb-1.5">
-                    Número de asistentes
-                  </label>
-                  <select
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-gold/40 px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-gold-dark"
-                  >
-                    {['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => (
-                      <option key={n} value={n}>
-                        {n} {n === '1' ? 'persona' : 'personas'}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
+            <p className="relative font-serif italic text-xl sm:text-2xl text-obsidian-soft leading-relaxed max-w-lg mx-auto">
+              “Tu presencia y tu cariño son el mejor regalo al cumplir estos 60 años. Será una alegría enorme abrazarte, brindar y celebrar juntos una tarde que quedará para siempre en mi corazón.”
+            </p>
 
-              <div>
-                <label className="block text-xs uppercase tracking-[0.18em] text-bronze font-semibold mb-1.5">
-                  Mensaje o buenos deseos (opcional)
-                </label>
-                <textarea
-                  rows={3}
-                  value={guestNote}
-                  onChange={(e) => setGuestNote(e.target.value)}
-                  placeholder="Déjale un saludo especial a Margarita..."
-                  className="w-full rounded-xl bg-white border border-gold/40 px-4 py-3 text-sm text-obsidian placeholder:text-bronze/45 focus:outline-none focus:border-gold-dark resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white text-xs font-semibold uppercase tracking-[0.2em] shadow-md hover:brightness-105 transition"
-              >
-                <Send className="w-4 h-4" />
-                Confirmar por WhatsApp
-              </button>
-            </form>
+            <div className="relative mt-7 pt-5 border-t border-gold/25 max-w-xs mx-auto">
+              <p className="text-[11px] uppercase tracking-[0.26em] text-bronze">
+                Con todo mi cariño
+              </p>
+              <p className="font-display text-2xl gold-foil-text tracking-[0.14em] mt-1">
+                {PARTY_CONFIG.honoreeName}
+              </p>
+            </div>
           </div>
         </motion.section>
       </main>
 
-      <footer className="relative z-10 border-t border-gold/25 bg-champagne/65 py-10 px-4 pb-24 sm:pb-10 text-center">
-        <p className="font-display text-lg text-obsidian tracking-widest">
+      {/* PIE DE PÁGINA DISCRETO */}
+      <footer className="relative z-10 border-t border-gold/20 bg-champagne/45 py-7 px-4 pb-24 sm:pb-8 text-center">
+        <p className="font-display text-sm text-obsidian/85 tracking-[0.22em]">
           MARGARITA · 60 AÑOS
         </p>
-        <p className="text-xs text-bronze mt-1">
+        <p className="text-[11px] text-bronze/80 mt-0.5">
           {PARTY_CONFIG.dateDisplay} · {PARTY_CONFIG.city}
         </p>
 
-        <div className="mt-6 pt-5 border-t border-gold/25 max-w-md mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold">
+        <div className="mt-4 pt-3.5 border-t border-gold/15 max-w-xs mx-auto flex flex-col items-center gap-1.5">
+          <p className="text-[10px] tracking-[0.18em] uppercase text-bronze/65">
             Elaborado por CyP Invitaciones
           </p>
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex items-center justify-center gap-3 text-[11px] text-bronze/75">
             <a
               href={CYP_CATALOG_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 border border-gold/45 text-obsidian text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm hover:bg-white transition"
+              className="inline-flex items-center gap-1 hover:text-gold-dark transition underline decoration-gold/40 underline-offset-4"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-gold-dark" />
-              Ver Catálogo
+              <ExternalLink className="w-3 h-3 text-gold-dark/75" />
+              Catálogo
             </a>
+            <span className="text-gold/50">·</span>
             <a
               href={CYP_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm hover:brightness-105 transition"
+              className="inline-flex items-center gap-1 hover:text-gold-dark transition underline decoration-gold/40 underline-offset-4"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Cotizar por WhatsApp
+              <MessageCircle className="w-3 h-3 text-gold-dark/75" />
+              WhatsApp
             </a>
           </div>
         </div>

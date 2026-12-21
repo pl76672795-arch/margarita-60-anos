@@ -10,19 +10,24 @@ export const PARTY_CONFIG = {
   shortDate: '28 · DIC · 2026',
   city: 'Huancayo, Perú',
 
-  rsvpWhatsapp: '51999315068',
-
   music: {
     title: 'Dancing Queen',
     artist: 'ABBA',
     src: '/assets/dancing-queen.mp3',
   },
 
-  photoSpotlight: {
-    src: '/assets/foto-margarita.jpg',
-    caption:
-      'La mayor bendición de estos 60 años es el amor de mi familia y cada abrazo que llena mi corazón.',
-  },
+  galleryQuote:
+    'La mayor bendición de estos 60 años es el amor de mi familia, las risas compartidas y cada recuerdo que llena mi corazón.',
+
+  gallery: [
+    { src: '/assets/galeria-1.jpg', alt: 'Margarita disfrutando en familia junto a la piscina' },
+    { src: '/assets/galeria-2.jpg', alt: 'Almuerzo familiar celebrando juntos' },
+    { src: '/assets/galeria-3.jpg', alt: 'Abrazo especial en paseo nocturno' },
+    { src: '/assets/galeria-4.jpg', alt: 'Recuerdo familiar en la cabaña' },
+    { src: '/assets/galeria-5.jpg', alt: 'Momentos llenos de sonrisas y alegría' },
+    { src: '/assets/galeria-6.jpg', alt: 'Instantes divertidos en familia' },
+    { src: '/assets/galeria-7.jpg', alt: 'Tarde soleada en familia' },
+  ],
 
   reception: {
     title: 'Centro de Convenciones "Zoé"',
