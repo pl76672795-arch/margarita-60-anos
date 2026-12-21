@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { RotateCcw } from 'lucide-react'
+import { Calendar, Download } from 'lucide-react'
+import { PARTY_CONFIG } from '../config/partyConfig'
 
 export default function CalendarRevealSection() {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
-  const [hasPlayed, setHasPlayed] = useState(false)
-  const [isEnded, setIsEnded] = useState(false)
 
+  // Auto-play seamlessly in loop when in view, pause when off-screen for smooth mobile performance
   useEffect(() => {
     const el = containerRef.current
     const vid = videoRef.current
@@ -16,26 +16,48 @@ export default function CalendarRevealSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasPlayed) {
-            setHasPlayed(true)
-            vid.currentTime = 0
+          if (entry.isIntersecting) {
             vid.play().catch(() => {})
+          } else {
+            vid.pause()
           }
         })
       },
-      { threshold: 0.45 },
+      { threshold: 0.35 },
     )
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [hasPlayed])
+  }, [])
 
-  const handleReplay = () => {
-    const vid = videoRef.current
-    if (!vid) return
-    setIsEnded(false)
-    vid.currentTime = 0
-    vid.play().catch(() => {})
+  const googleCalUrl =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    `&text=${encodeURIComponent(`60 Años de ${PARTY_CONFIG.honoreeName} · Gala Dorada`)}` +
+    '&dates=20261228T170000Z/20261229T030000Z' +
+    `&details=${encodeURIComponent('Misa de Salud (12:00 m.) y Recepción de Gala Dorada por los 60 años de Margarita. Dress Code: Mujeres vestido, Hombres terno.')}` +
+    `&location=${encodeURIComponent('Jr. Miraflores 159, Huancayo, Perú')}`
+
+  const handleDownloadIcs = () => {
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//CyP Invitaciones//Margarita 60//ES',
+      'BEGIN:VEVENT',
+      'DTSTART:20261228T170000Z',
+      'DTEND:20261229T030000Z',
+      `SUMMARY:60 Años de ${PARTY_CONFIG.honoreeName} · Gala Dorada`,
+      'DESCRIPTION:Misa de Salud (12:00 m.) y Recepción Gala Dorada. Dress Code: Mujeres vestido, Hombres terno.',
+      'LOCATION:Jr. Miraflores 159, Huancayo, Perú',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n')
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = '60-anos-margarita.ics'
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   return (
@@ -59,24 +81,34 @@ export default function CalendarRevealSection() {
           ref={videoRef}
           src="/assets/calendario-28.mp4"
           poster="/assets/calendario-28-poster.jpg"
+          autoPlay
+          loop
           playsInline
           muted
-          preload="metadata"
-          onEnded={() => setIsEnded(true)}
+          preload="auto"
           className="block h-auto w-full object-cover"
         />
       </div>
 
-      {isEnded && (
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={googleCalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-gold/65 bg-gold/15 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light transition hover:bg-gold hover:text-obsidian"
+        >
+          <Calendar className="h-3.5 w-3.5" />
+          Agendar en Google Calendar
+        </a>
         <button
           type="button"
-          onClick={handleReplay}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-obsidian/70 px-4 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-light transition hover:bg-gold/15"
+          onClick={handleDownloadIcs}
+          className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-obsidian/70 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne transition hover:border-gold-light hover:text-gold-light"
         >
-          <RotateCcw className="h-3 w-3" />
-          Repetir animación
+          <Download className="h-3.5 w-3.5" />
+          Guardar (.ics)
         </button>
-      )}
+      </div>
     </motion.section>
   )
 }
