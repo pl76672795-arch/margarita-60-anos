@@ -41,29 +41,29 @@ export default function PhotoGallery() {
           Seis Décadas de Amor
         </h2>
 
-        {/* Visor principal con soporte táctil */}
+        {/* Visor principal adaptable sin franjas blancas vacías */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           className="relative mx-auto max-w-md rounded-2xl overflow-hidden border-2 border-gold/45 shadow-[0_18px_42px_rgba(138,104,34,0.16)] bg-white p-2"
         >
-          <div className="relative h-[340px] sm:h-[410px] rounded-xl overflow-hidden bg-champagne/55 flex items-center justify-center">
+          <div className="relative w-full rounded-xl overflow-hidden bg-champagne/40 flex items-center justify-center min-h-[240px]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={photos[index].src}
                 src={photos[index].src}
                 alt={photos[index].alt}
-                initial={{ opacity: 0, scale: 0.98 }}
+                initial={{ opacity: 0, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.35 }}
-                className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg select-none"
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.32 }}
+                className="w-full h-auto max-h-[460px] object-cover rounded-xl select-none block"
                 draggable={false}
               />
             </AnimatePresence>
 
             {/* Contador superior */}
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/88 border border-gold/40 text-[11px] font-semibold text-obsidian shadow-sm">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 border border-gold/40 text-[11px] font-semibold text-obsidian shadow-sm">
               {index + 1} / {photos.length}
             </div>
 
@@ -72,7 +72,7 @@ export default function PhotoGallery() {
               type="button"
               onClick={prev}
               aria-label="Foto anterior"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/88 border border-gold/45 text-obsidian shadow-md flex items-center justify-center hover:bg-white transition"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-gold/45 text-obsidian shadow-md flex items-center justify-center hover:bg-white transition"
             >
               <ChevronLeft className="w-5 h-5 text-gold-dark" />
             </button>
@@ -80,7 +80,7 @@ export default function PhotoGallery() {
               type="button"
               onClick={next}
               aria-label="Foto siguiente"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/88 border border-gold/45 text-obsidian shadow-md flex items-center justify-center hover:bg-white transition"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-gold/45 text-obsidian shadow-md flex items-center justify-center hover:bg-white transition"
             >
               <ChevronRight className="w-5 h-5 text-gold-dark" />
             </button>

@@ -20,6 +20,7 @@ export const PARTY_CONFIG = {
     'La mayor bendición de estos 60 años es el amor de mi familia, las risas compartidas y cada recuerdo que llena mi corazón.',
 
   gallery: [
+    { src: '/assets/galeria-8.jpg', alt: 'Margarita sonriendo en tarde dorada en familia' },
     { src: '/assets/galeria-1.jpg', alt: 'Margarita disfrutando en familia junto a la piscina' },
     { src: '/assets/galeria-2.jpg', alt: 'Almuerzo familiar celebrando juntos' },
     { src: '/assets/galeria-3.jpg', alt: 'Abrazo especial en paseo nocturno' },
@@ -35,7 +36,7 @@ export const PARTY_CONFIG = {
     address: 'Jr. Miraflores 159, Huancayo',
     note: 'Te esperamos para compartir una tarde llena de alegría, brindis, música y gratitud.',
     mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Centro+de+convenciones+Zoe,+Jr.+Miraflores+159,+Huancayo,+Peru',
+      'https://maps.google.com/?q=Centro+de+convenciones+Zoe,+Jr.+Miraflores+159,+Huancayo,+Peru',
     image: '/assets/salon-gala.jpg',
   },
 
