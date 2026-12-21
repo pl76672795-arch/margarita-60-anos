@@ -11,6 +11,8 @@ import {
   Heart,
   ChevronDown,
   Music,
+  ExternalLink,
+  MessageCircle,
 } from 'lucide-react'
 import { PARTY_CONFIG } from './config/partyConfig'
 import EnvelopeGate from './components/EnvelopeGate'
@@ -26,6 +28,13 @@ const fadeUp = {
   viewport: { once: true, amount: 0.18 },
   transition: { duration: 0.7 },
 }
+
+const CYP_CATALOG_URL = 'https://cyp-catalogo-evento.vercel.app/'
+const CYP_WHATSAPP_URL =
+  'https://wa.me/51969277412?text=' +
+  encodeURIComponent(
+    'Hola CyP Invitaciones, vi la invitación digital de los 60 Años de Margarita y deseo cotizar una para mi evento.'
+  )
 
 export default function App() {
   const isPasesRoute =
@@ -463,16 +472,39 @@ function InvitationExperience() {
         </motion.section>
       </main>
 
-      <footer className="relative z-10 border-t border-gold/25 bg-champagne/60 py-8 px-4 text-center">
+      <footer className="relative z-10 border-t border-gold/25 bg-champagne/65 py-10 px-4 pb-24 sm:pb-10 text-center">
         <p className="font-display text-lg text-obsidian tracking-widest">
           MARGARITA · 60 AÑOS
         </p>
         <p className="text-xs text-bronze mt-1">
           {PARTY_CONFIG.dateDisplay} · {PARTY_CONFIG.city}
         </p>
-        <p className="text-[10px] uppercase tracking-[0.26em] text-bronze/75 mt-4">
-          Diseñado por CyP Invitaciones Digitales
-        </p>
+
+        <div className="mt-6 pt-5 border-t border-gold/25 max-w-md mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold">
+            Elaborado por CyP Invitaciones
+          </p>
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={CYP_CATALOG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 border border-gold/45 text-obsidian text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm hover:bg-white transition"
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-gold-dark" />
+              Ver Catálogo
+            </a>
+            <a
+              href={CYP_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm hover:brightness-105 transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              Cotizar por WhatsApp
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   )
